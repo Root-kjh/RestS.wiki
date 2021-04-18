@@ -6,7 +6,8 @@
 ```js
 import './route';
 
-rootRoute=route(route is js file)
+//route is js file
+rootRoute=route
 ```
 
 * secret key
@@ -28,48 +29,60 @@ route.include('/users/', userRoute);
 ```js
 import route;
 import { getUsers } from '../users/views.js';
+import { userMiddleWare } from '../middleWares/userMiddleWare';
 
-route.methodMapper(route.GET, '/users/', getUsers);
+//default middleware is none
+route.methodMapper(route.GET, '/users/', getUsers, userMiddleWare);
 ```
 
 * get
 ```js
 import route;
 import { getUsers } from '../users/views.js';
+import { userMiddleWare } from '../middleWares/userMiddleWare';
 
-route.get('/users/', getUsers);
+//default middleware is none
+route.get('/users/', getUsers, userMiddleWare);
 ```
 
 * post
 ```js
 import route;
 import { addUsers } from '../users/views.js';
+import { userMiddleWare } from '../middleWares/userMiddleWare';
 
-route.post('/users/', addUsers);
+//default middleware is none
+route.post('/users/', addUsers, userMiddleWare);
 ```
 
 * put
 ```js
 import route;
 import { updateUsers } from '../users/views.js';
+import { userMiddleWare } from '../middleWares/userMiddleWare';
 
-route.put('/users/', updateUsers);
+//default middleware is none
+route.put('/users/', updateUsers, userMiddleWare);
 ```
 
 * patch
 ```js
 import route;
 import { modifyUserPassword } from '../users/views.js';
+import { userMiddleWare } from '../middleWares/userMiddleWare';
 
-route.patch('/users/', modifyUserPassword );
+//default middleware is none
+route.patch('/users/', modifyUserPassword, userMiddleWare);
 ```
 
 * delete
 ```js
 import route;
 import { deleteUser } from '../users/views.js';
+import { userMiddleWare } from '../middleWares/userMiddleWare';
 
-route.patch('/users/', deleteUser);
+//default middleware is none
+route.patch('/users/', deleteUser, userMiddleWare);
 ```
 
 ## middleWare
