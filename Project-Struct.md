@@ -72,6 +72,17 @@ import { deleteUser } from '../users/views.js';
 route.patch('/users/', deleteUser);
 ```
 
+## middleWare
+```js
+import middleWare from 'middleWare';
+
+class customMiddleWare implements middleWare{
+    function do(request){
+        doSomething();
+    };
+}
+```
+
 ## jwt
 
 * createToken
