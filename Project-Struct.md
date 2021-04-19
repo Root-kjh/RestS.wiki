@@ -1,5 +1,12 @@
 # Project Struct
 
+## runserver
+```js
+import runserver from 'core/runserver';
+
+runserver("0.0.0.0", 5000);
+```
+
 ## setting
 
 * rootRoute
@@ -19,70 +26,70 @@ secretKey = "jwtSignatureKey"
 
 * include
 ```js
-import route;
+import { include } from 'route';
 import '../users/route.js' as userRoute;
 
-route.include('/users/', userRoute);
+include('/users/', userRoute);
 ```
 
 * methodMapper
 ```js
-import route;
+import { methodMapper } from 'route';
 import { getUsers } from '../users/views.js';
 import { userMiddleWare } from '../middleWares/userMiddleWare';
 
 //default middleware is none
-route.methodMapper(route.GET, '/users/', getUsers, userMiddleWare);
+methodMapper(route.GET, '/users/', getUsers, userMiddleWare);
 ```
 
 * get
 ```js
-import route;
+import { get } from 'route';
 import { getUsers } from '../users/views.js';
 import { userMiddleWare } from '../middleWares/userMiddleWare';
 
 //default middleware is none
-route.get('/users/', getUsers, userMiddleWare);
+get('/users/', getUsers, userMiddleWare);
 ```
 
 * post
 ```js
-import route;
+import { post } from 'route';
 import { addUsers } from '../users/views.js';
 import { userMiddleWare } from '../middleWares/userMiddleWare';
 
 //default middleware is none
-route.post('/users/', addUsers, userMiddleWare);
+post('/users/', addUsers, userMiddleWare);
 ```
 
 * put
 ```js
-import route;
+import { put } from 'route';
 import { updateUsers } from '../users/views.js';
 import { userMiddleWare } from '../middleWares/userMiddleWare';
 
 //default middleware is none
-route.put('/users/', updateUsers, userMiddleWare);
+put('/users/', updateUsers, userMiddleWare);
 ```
 
 * patch
 ```js
-import route;
+import { patch } from 'route';
 import { modifyUserPassword } from '../users/views.js';
 import { userMiddleWare } from '../middleWares/userMiddleWare';
 
 //default middleware is none
-route.patch('/users/', modifyUserPassword, userMiddleWare);
+patch('/users/', modifyUserPassword, userMiddleWare);
 ```
 
 * delete
 ```js
-import route;
+import { delete } from 'route';
 import { deleteUser } from '../users/views.js';
 import { userMiddleWare } from '../middleWares/userMiddleWare';
 
 //default middleware is none
-route.patch('/users/', deleteUser, userMiddleWare);
+delete('/users/', deleteUser, userMiddleWare);
 ```
 
 ## middleWare
@@ -100,16 +107,16 @@ class customMiddleWare implements middleWare{
 
 * createToken
 ```js
-import jwt;
+import { createToken } from 'jwt';
 
 const username = "testUser";
 
-token = jwt.createToken(username);
+token = createToken(username);
 ```
 
 * getInfo
 ```js
-import jwt;
+import { getInfo } from 'jwt';
 
-username = jwt.getInfo(token);
+username = getInfo(token);
 ```
