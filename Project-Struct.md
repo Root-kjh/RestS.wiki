@@ -12,10 +12,9 @@ const server = runserver("0.0.0.0", 5000, settings);
 
 * rootRoute
 ```js
-import './route';
+import { routes } from './route';
 
-//route is js file
-rootRoute=route
+const rootRoute = routes;
 ```
 
 * secret key
@@ -30,7 +29,9 @@ secretKey = "jwtSignatureKey"
 import { include } from 'route';
 import '../users/route.js' as userRoute;
 
-include('/users/', userRoute);
+export const routes = [
+    include('/users/', userRoute);
+];
 ```
 
 * methodMapper
@@ -40,7 +41,9 @@ import { getUsers } from '../users/views.js';
 import { userMiddleWare } from '../middleWares/userMiddleWare';
 
 //default middleware is none
-methodMapper(route.GET, '/users/', getUsers, userMiddleWare);
+export const routes = [
+    methodMapper(route.GET, '/users/', getUsers, userMiddleWare);
+]
 ```
 
 * get
@@ -50,7 +53,9 @@ import { getUsers } from '../users/views.js';
 import { userMiddleWare } from '../middleWares/userMiddleWare';
 
 //default middleware is none
-get('/users/', getUsers, userMiddleWare);
+export const routes = [
+    get('/users/', getUsers, userMiddleWare);
+]
 ```
 
 * post
@@ -60,7 +65,9 @@ import { addUsers } from '../users/views.js';
 import { userMiddleWare } from '../middleWares/userMiddleWare';
 
 //default middleware is none
-post('/users/', addUsers, userMiddleWare);
+export const routes = [
+    post('/users/', addUsers, userMiddleWare);
+]
 ```
 
 * put
@@ -70,7 +77,9 @@ import { updateUsers } from '../users/views.js';
 import { userMiddleWare } from '../middleWares/userMiddleWare';
 
 //default middleware is none
-put('/users/', updateUsers, userMiddleWare);
+export const routes = [
+    put('/users/', updateUsers, userMiddleWare);
+]
 ```
 
 * patch
@@ -80,7 +89,9 @@ import { modifyUserPassword } from '../users/views.js';
 import { userMiddleWare } from '../middleWares/userMiddleWare';
 
 //default middleware is none
-patch('/users/', modifyUserPassword, userMiddleWare);
+export const routes = [
+    patch('/users/', modifyUserPassword, userMiddleWare);
+]
 ```
 
 * delete
@@ -90,7 +101,9 @@ import { deleteUser } from '../users/views.js';
 import { userMiddleWare } from '../middleWares/userMiddleWare';
 
 //default middleware is none
-delete('/users/', deleteUser, userMiddleWare);
+export const routes = [
+    delete('/users/', deleteUser, userMiddleWare);
+]
 ```
 
 ## middleWare
