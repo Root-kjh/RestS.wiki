@@ -3,8 +3,9 @@
 ## runserver
 ```js
 import runserver from 'core/runserver';
+import './settings';
 
-const server = runserver("0.0.0.0", 5000);
+const server = runserver("0.0.0.0", 5000, settings);
 ```
 
 ## setting
